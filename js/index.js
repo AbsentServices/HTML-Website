@@ -1,38 +1,49 @@
-(function($) {
-  "use strict"; 
+(function () {
+  "use strict";
 
-  $('a.js-scroll-trigger[href*="#"]:not([href="#"])').click(function() {
-    if (location.pathname.replace(/^\//, '') == this.pathname.replace(/^\//, '') && location.hostname == this.hostname) {
-      var target = $(this.hash);
-      target = target.length ? target : $('[name=' + this.hash.slice(1) + ']');
-      if (target.length) {
-        $('html, body').animate({
-          scrollTop: (target.offset().top - 54)
-        }, 1000, "easeInOutExpo");
-        return false;
-      }
-    }
-  });
+  const nav = document.getElementById("mainNav");
+  const collapseEl = document.getElementById("navbarResponsive");
 
-  $('.js-scroll-trigger').click(function() {
-    $('.navbar-collapse').collapse('hide');
-  });
-
-  $('body').scrollspy({
-    target: '#mainNav',
-    offset: 56
-  });
-
-
-  var navbarCollapse = function() {
-    if ($("#mainNav").offset().top > 100) {
-      $("#mainNav").addClass("navbar-shrink");
+  // Shrink navbar on scroll
+  function handleScroll() {
+    if (!nav) return;
+    if (window.scrollY > 80) {
+      nav.classList.add("navbar-shrink");
     } else {
-      $("#mainNav").removeClass("navbar-shrink");
+      nav.classList.remove("navbar-shrink");
     }
-  };
+  }
 
-  navbarCollapse();
-  $(window).scroll(navbarCollapse);
+  handleScroll();
+  window.addEventListener("scroll", handleScroll, { passive: true });
 
-})(jQuery);
+  // Close mobile menu when a nav link is clicked
+  if (collapseEl && window.bootstrap) {
+    collapseEl.querySelectorAll(".nav-link").forEach((link) => {
+      link.addEventListener("click", () => {
+        const instance = bootstrap.Collapse.getInstance(collapseEl);
+        if (instance) {
+          instance.hide();
+        }
+      });
+    });
+  }
+
+  // Copy-to-clipboard helper for server IPs or invite codes
+  document.querySelectorAll("[data-copy]").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const value = btn.getAttribute("data-copy");
+      if (!value || !navigator.clipboard) return;
+      try {
+        await navigator.clipboard.writeText(value);
+        const originalText = btn.textContent;
+        btn.textContent = "Copied!";
+        setTimeout(() => {
+          btn.textContent = originalText;
+        }, 1800);
+      } catch (_) {
+        // Ignore clipboard permission errors
+      }
+    });
+  });
+})();

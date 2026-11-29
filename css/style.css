@@ -1,278 +1,277 @@
+:root {
+  --accent: #fb2d2d;
+  --accent-hover: #d91e1e;
+  --bg-dark: #181a1d;
+  --bg-surface: #212529;
+  --bg-elevated: #2c3136;
+  --text-muted-custom: #adb5bd;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
 body {
+  background-color: var(--bg-dark);
+  color: #f8f9fa;
   overflow-x: hidden;
-  font-family: 'Roboto Slab', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+  font-family: 'Roboto Slab', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
 }
 
 a {
-  color: #fb2d2d;
+  color: var(--accent);
+  transition: color 0.2s ease;
 }
 
-a:hover {
-  color: #fb2d2d;
+a:hover,
+a:focus {
+  color: #ff5c5c;
 }
 
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
+h1, h2, h3, h4, h5, h6 {
   font-weight: 700;
-  font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
-}
-
-.f-icon{
-  padding-left: 10px;
-  font-size: 30px;
-}
-
-@media (min-width: 768px) {
-  section {
-    padding: 150px 0;
-  }
-}
-
-::-moz-selection {
-  background: #fed136;
-  text-shadow: none;
+  font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
 }
 
 ::selection {
-  background: #fed136;
-  text-shadow: none;
-}
-
-img::-moz-selection {
-  background: transparent;
+  background: var(--accent);
+  color: #ffffff;
 }
 
 img::selection {
   background: transparent;
 }
 
-img::-moz-selection {
-  background: transparent;
-}
-
+/* Buttons */
 .btn {
-  font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+  font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
   font-weight: 700;
+  transition: all 0.2s ease;
 }
 
 .btn-xl {
-  font-size: 18px;
-  padding: 20px 40px;
+  font-size: 1.05rem;
+  padding: 1rem 2.25rem;
 }
 
 .btn-primary {
-  background-color: #fb2d2d;
-  border-color: #fb2d2d;
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
 }
 
-.btn-primary:active, .btn-primary:focus, .btn-primary:hover {
-  background-color: #af1f1f !important;
-  border-color: #af1f1f !important;
-  color: white;
+.btn-primary:hover,
+.btn-primary:focus,
+.btn-primary:active {
+  background-color: var(--accent-hover) !important;
+  border-color: var(--accent-hover) !important;
+  color: #ffffff !important;
 }
 
-.btn-primary:active, .btn-primary:focus {
-  box-shadow: 0 0 0 0.2rem rgba(254, 209, 55, 0.5) !important;
+.btn-primary:focus-visible {
+  box-shadow: 0 0 0 0.25rem rgba(251, 45, 45, 0.45) !important;
 }
 
+/* Navigation */
 #mainNav {
-  background-color: #212529;
-}
-
-#mainNav .navbar-toggler {
-  font-size: 12px;
-  right: 0;
-  padding: 13px;
-  text-transform: uppercase;
-  color: white;
-  border: 0;
-  background-color: #fb2d2d;
-  font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+  background-color: var(--bg-surface);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+  transition: padding 0.25s ease, background-color 0.25s ease;
 }
 
 #mainNav .navbar-brand {
-  color: #fb2d2d;
-  font-weight: bold;
-  font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+  color: var(--accent);
+  font-weight: 700;
+  font-size: 1.35rem;
+  letter-spacing: 0.5px;
 }
 
-#mainNav .navbar-brand.active, #mainNav .navbar-brand:active, #mainNav .navbar-brand:focus, #mainNav .navbar-brand:hover {
-  color: #fec503;
+#mainNav .navbar-brand:hover,
+#mainNav .navbar-brand:focus {
+  color: #ff5c5c;
 }
 
-#mainNav .navbar-nav .nav-item .nav-link {
-  font-size: 90%;
-  font-weight: 400;
-  padding: 0.75em 0;
+#mainNav .navbar-toggler {
+  font-size: 0.75rem;
+  padding: 0.65rem 0.85rem;
+  text-transform: uppercase;
+  color: #ffffff;
+  border: 0;
+  background-color: var(--accent);
+}
+
+#mainNav .nav-link {
+  font-size: 0.85rem;
+  font-weight: 600;
   letter-spacing: 1px;
-  color: white;
-  font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+  color: #e9ecef;
+  padding: 0.5rem 0.85rem !important;
 }
 
-#mainNav .navbar-nav .nav-item .nav-link.active, #mainNav .navbar-nav .nav-item .nav-link:hover {
-  color: #fed136;
+#mainNav .nav-link:hover,
+#mainNav .nav-link:focus,
+#mainNav .nav-link.active {
+  color: var(--accent) !important;
 }
 
 @media (min-width: 992px) {
   #mainNav {
-    padding-top: 25px;
-    padding-bottom: 25px;
-    transition: padding-top 0.3s, padding-bottom 0.3s;
-    border: none;
-    background-color: transparent;
+    padding-top: 1.25rem;
+    padding-bottom: 1.25rem;
+    background-color: rgba(24, 26, 29, 0.75);
+    backdrop-filter: blur(6px);
   }
-  #mainNav .navbar-brand {
-    font-size: 1.8em;
-    transition: all 0.3s;
-  }
-  #mainNav .navbar-nav .nav-item .nav-link {
-    padding: 1.1em 1em !important;
-  }
+
   #mainNav.navbar-shrink {
-    padding-top: 0;
-    padding-bottom: 0;
-    background-color: #212529;
+    padding-top: 0.65rem;
+    padding-bottom: 0.65rem;
+    background-color: var(--bg-surface);
   }
-  #mainNav.navbar-shrink .navbar-brand {
-    font-size: 1.25em;
-    padding: 12px 0;
+
+  #mainNav .navbar-brand {
+    font-size: 1.65rem;
   }
 }
 
-header.intro-section {
-  text-align: center;
-  color: white;
-  background-image: url("../images/header-photo.jpg");
+/* Hero & Page Headers */
+.hero-header,
+.page-banner {
+  background-image:
+    linear-gradient(rgba(18, 20, 23, 0.72), rgba(18, 20, 23, 0.82)),
+    url("../images/header-photo.jpg");
   background-repeat: no-repeat;
-  background-attachment: scroll;
   background-position: center center;
   background-size: cover;
+  color: #ffffff;
 }
 
-
-header.intro-section .intro-text {
-  padding-top: 100px;
-  padding-bottom: 100px;
+.hero-header {
+  padding-top: 8.5rem;
+  padding-bottom: 6.5rem;
 }
 
-header.intro-section .intro-text .intro-lead-in {
-  font-size: 22px;
+.hero-subtitle {
+  font-size: 1.2rem;
   font-style: italic;
-  line-height: 22px;
-  margin-bottom: 25px;
-  font-family: 'Droid Serif', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+  color: #e9ecef;
+  margin-bottom: 1rem;
+  font-family: 'Droid Serif', Georgia, serif;
 }
 
-header.intro-section .intro-text .intro-heading {
-  font-size: 30px;
+.hero-title {
+  font-size: 2.25rem;
   font-weight: 700;
-  line-height: 50px;
-  margin-bottom: 25px;
-  font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+  margin-bottom: 2rem;
 }
 
 @media (min-width: 768px) {
-  header.intro-section .intro-text {
-    padding-top: 230px;
-    padding-bottom: 200px;
+  .hero-header {
+    padding-top: 12rem;
+    padding-bottom: 10rem;
   }
-  header.intro-section .intro-text .intro-lead-in {
-    font-size: 40px;
-    font-style: italic;
-    line-height: 40px;
-    margin-bottom: 25px;
-    font-family: 'Droid Serif', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+
+  .hero-subtitle {
+    font-size: 2rem;
   }
-  header.intro-section .intro-text .intro-heading {
-    font-size: 55px;
-    font-weight: 700;
-    line-height: 75px;
-    margin-bottom: 50px;
-    font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+
+  .hero-title {
+    font-size: 3.5rem;
   }
 }
 
-#feature-section{
-    background-color:#343a40
+.page-banner {
+  padding-top: 7.5rem;
+  padding-bottom: 3.5rem;
 }
 
-.fs-icon{
-  color: #fb2d2d;
-  padding-bottom: 10px;
-}
-.col{
-    color: white;
-    text-align: center;
-    padding: 0px,15px,0px,15px;
-    font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+.page-banner h1 {
+  font-size: 2.5rem;
 }
 
-#about-section{
-  line-height: 1.7rem;
-  text-align: center;
-}
-p{
-  padding-top: 10px;
-}
-footer{
-  text-align: center;
+/* Sections */
+section {
+  padding: 4.5rem 0;
 }
 
-.social-icon{
-  background-color:#343a40;
-  padding: 10px;
-  color: white;
+@media (min-width: 768px) {
+  section {
+    padding: 6.5rem 0;
+  }
 }
 
-footer .footer-section{
-  background-color: #212529;
-  color: white;
-  padding: 25px;
+#feature-section {
+  background-color: var(--bg-surface);
 }
 
-
-
-/* product page css */
-
-.jumbotron{
-   background-image: url("../images/header-photo.jpg");
-  background-repeat: no-repeat;
-  background-attachment: scroll;
-  background-position: center center;
-  background-size: cover;
+.feature-icon {
+  color: var(--accent);
+  margin-bottom: 1rem;
 }
 
-.btn-jumbotron{
-  border-color: white;
-  color: white;
+.feature-box p,
+#about-section p {
+  color: var(--text-muted-custom);
+  line-height: 1.7;
 }
 
-.j-title{
-  font-size: 50px;
+#about-section {
+  background-color: var(--bg-dark);
 }
 
-.card-title{
-  font-size: 30px;
+/* Cards & Listings */
+.custom-card {
+  background-color: var(--bg-surface);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 0.5rem;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-.product-box{
-  padding: 20px;
+.custom-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(251, 45, 45, 0.45);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
 }
 
-.banner{
-  background-color: #fb2d2d;
-  padding: 20px;
+.custom-card .card-text {
+  color: var(--text-muted-custom);
 }
 
-.banner-text{
-  text-align: center;
+.promo-banner-wrap {
+  background-color: var(--bg-surface);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 0.5rem;
+  padding: 1rem;
 }
 
-.banner-title{
-  font-size: 30px;
-  font-weight: 200;
+/* Footer */
+.site-footer {
+  background-color: var(--bg-surface);
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.social-bar {
+  background-color: var(--bg-elevated);
+  padding: 1.15rem 0;
+}
+
+.social-link {
+  color: #e9ecef;
+  font-size: 1.6rem;
+  margin: 0 0.75rem;
+  display: inline-block;
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.social-link:hover,
+.social-link:focus {
+  color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.copyright-bar {
+  padding: 1.5rem 0;
+  color: var(--text-muted-custom);
+  font-size: 0.9rem;
 }
