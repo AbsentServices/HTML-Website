@@ -29,6 +29,11 @@
     });
   }
 
+  // Keep the copyright year current on all pages
+  document.querySelectorAll(".copyright-year").forEach((el) => {
+    el.textContent = String(new Date().getFullYear());
+  });
+
   // Copy-to-clipboard helper for server IPs or invite codes
   document.querySelectorAll("[data-copy]").forEach((btn) => {
     btn.addEventListener("click", async () => {
